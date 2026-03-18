@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Add New Car</title>
+
+<style>
+
+/* Reset */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:#f4f6f8;
+}
+
+/* Header */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header h2{
+color:#111;
+}
+
+.back-btn{
+background:#007bff;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.back-btn:hover{
+background:#0056b3;
+}
+
+/* Form Container */
+
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+height:85vh;
+}
+
+/* Form Card */
+
+.form-card{
+background:white;
+padding:40px;
+border-radius:10px;
+width:420px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.form-card:hover{
+transform:translateY(-5px);
+}
+
+/* Title */
+
+.form-card h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+/* Inputs */
+
+.form-card input,
+.form-card select{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:14px;
+outline:none;
+}
+
+.form-card input:focus{
+border-color:#007bff;
+box-shadow:0 0 5px rgba(0,123,255,0.4);
+}
+
+/* Button */
+
+.submit-btn{
+width:100%;
+padding:12px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.submit-btn:hover{
+background:#218838;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+
+<div class="header">
+
+<h2>Add New Car</h2>
+
+<a href="/admin-dashboard/">
+<button class="back-btn">Back</button>
+</a>
+
+</div>
+
+<!-- Form Section -->
+
+<div class="container">
+
+<div class="form-card">
+
+<h2>Add Car</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<input type="text" name="car_name" placeholder="Car Name" required>
+
+<input type="text" name="brand" placeholder="Brand" required>
+
+<input type="number" name="price" placeholder="Price Per Day" required>
+
+<input type="text" name="fuel" placeholder="Fuel Type (Petrol/Diesel)" required>
+
+<input type="number" name="seats" placeholder="Number of Seats" required>
+
+<label>Car Image</label> <input type="file" name="image" required>
+
+<button type="submit" class="submit-btn">Add Car</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

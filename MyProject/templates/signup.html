@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup - Car Rental</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial, Helvetica, sans-serif;
+background: linear-gradient(135deg,#fdfdfd,#027070);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Signup Card */
+
+.signup-box{
+background:white;
+padding:40px;
+width:350px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.signup-box h2{
+margin-bottom:20px;
+color:#1e8a7a;
+}
+
+/* Form Inputs */
+
+.signup-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:14px;
+}
+
+/* Button */
+
+.signup-btn{
+width:100%;
+padding:12px;
+background:#03a292;
+border:none;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.signup-btn:hover{
+background:#06d9a4;
+}
+
+/* Login Link */
+
+.login-link{
+margin-top:15px;
+font-size:14px;
+}
+
+.login-link a{
+color:#1e8a6a;
+text-decoration:none;
+font-weight:bold;
+}
+
+.login-link a:hover{
+text-decoration:underline;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="signup-box">
+
+<h2>Create Account</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="username" placeholder="Enter Username" required>
+
+<input type="password" name="password1" placeholder="Enter Password" required>
+
+<input type="password" name="password2" placeholder="Confirm Password" required>
+
+<button class="signup-btn" type="submit">
+Signup
+</button>
+
+</form>
+
+<div class="login-link">
+Already have an account?
+<a href="/login/">Login</a>
+</div>
+
+</div>
+
+</body>
+</html>

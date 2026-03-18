@@ -1,0 +1,193 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Car</title>
+
+<style>
+
+/* Reset */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+/* Navbar */
+
+.navbar{
+background:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar h2{
+color:#111;
+}
+
+.navbar a{
+text-decoration:none;
+margin-left:20px;
+color:#111;
+font-size:16px;
+}
+
+.navbar a:hover{
+color:#f5a623;
+}
+
+/* Page Background */
+
+body{
+background:#f4f6f8;
+}
+
+/* Container */
+
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+/* Booking Card */
+
+.booking-card{
+background:white;
+width:420px;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.booking-card:hover{
+transform:translateY(-5px);
+}
+
+/* Title */
+
+.booking-card h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+/* Car Image */
+
+.car-img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:8px;
+margin-bottom:15px;
+}
+
+/* Car Info */
+
+.car-info{
+margin-bottom:15px;
+font-size:15px;
+}
+
+/* Inputs */
+
+.booking-card input{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:14px;
+outline:none;
+}
+
+.booking-card input:focus{
+border-color:#f5a623;
+box-shadow:0 0 5px rgba(245,166,35,0.4);
+}
+
+/* Button */
+
+.book-btn{
+width:100%;
+padding:12px;
+background:#111;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.book-btn:hover{
+background:#f5a623;
+color:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+<h2>_ム𝑏_Rental</h2>
+
+<div>
+<a href="/home/">Home</a>
+<a href="/bookings/">My Bookings</a>
+<a href="/contact/">Contact</a>
+</div>
+
+</div>
+
+
+<div class="container">
+
+<div class="booking-card">
+
+<h2>Book Your Car</h2>
+
+<img src="{{ car.image.url }}" class="car-img">
+
+<div class="car-info">
+<b>Car:</b> {{ car.car_name }}
+</div>
+
+<div class="car-info">
+<b>Brand:</b> {{ car.brand }}
+</div>
+
+<div class="car-info">
+<b>Price Per Day:</b> ₹{{ car.price_per_day }}
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="text" name="phone" placeholder="Enter Phone Number" required>
+
+<input type="date" name="start" required>
+
+<input type="date" name="end" required>
+
+<button type="submit" class="book-btn">Confirm Booking</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

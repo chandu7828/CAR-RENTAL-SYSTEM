@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Update Car</title>
+
+<style>
+
+/* Page Background */
+
+body{
+font-family:Segoe UI;
+background:#f4f6f9;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* Form Container */
+
+.container{
+background:white;
+padding:40px;
+width:400px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+/* Title */
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+/* Labels */
+
+label{
+font-weight:bold;
+}
+
+/* Inputs */
+
+input, select{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:14px;
+}
+
+/* File Input */
+
+input[type="file"]{
+border:none;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:12px;
+background:#007bff;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Update Car</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<label>Car Name</label>
+<input type="text" name="car_name" value="{{ car.car_name }}">
+
+<label>Brand</label>
+<input type="text" name="brand" value="{{ car.brand }}">
+
+<label>Price Per Day</label>
+<input type="text" name="price" value="{{ car.price_per_day }}">
+
+<label>Fuel Type</label>
+<input type="text" name="fuel" value="{{ car.fuel_type }}">
+
+<label>Seats</label>
+<input type="number" name="seats" value="{{ car.seats }}">
+
+<label>Status</label>
+
+<select name="status">
+
+<option value="available" {% if car.status == "available" %}selected{% endif %}>
+Available
+</option>
+
+<option value="booked" {% if car.status == "booked" %}selected{% endif %}>
+Booked
+</option>
+
+<option value="not_available" {% if car.status == "not_available" %}selected{% endif %}>
+Not Available
+</option>
+
+</select>
+
+<label>Update Image</label>
+<input type="file" name="image">
+
+<button type="submit">Update Car</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
